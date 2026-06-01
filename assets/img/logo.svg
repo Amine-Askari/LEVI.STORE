@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Gradient de fond Cyberpunk -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050508"/>
+      <stop offset="100%" stop-color="#12121a"/>
+    </linearGradient>
+
+    <!-- Gradient Néon pour le logo principal -->
+    <linearGradient id="neonGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="50%" stop-color="#39ff14"/>
+      <stop offset="100%" stop-color="#00f3ff"/>
+    </linearGradient>
+
+    <!-- Glow Effect (Flou) -->
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Pattern Circuit Imprimé Subtil -->
+    <pattern id="circuit" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M10,10 L20,10 L25,15 L25,40" fill="none" stroke="#222" stroke-width="1"/>
+      <circle cx="10" cy="10" r="2" fill="#222"/>
+      <circle cx="25" cy="40" r="2" fill="#222"/>
+      <path d="M40,20 L30,20 L25,25 L25,40" fill="none" stroke="#222" stroke-width="1"/>
+      <circle cx="40" cy="20" r="2" fill="#222"/>
+    </pattern>
+  </defs>
+
+  <!-- Fond (Optionnel si fond transparent voulu, mais utile pour contraster le néon) -->
+  <!-- <rect width="500" height="500" fill="url(#bgGrad)" rx="50" /> -->
+  <!-- <rect width="500" height="500" fill="url(#circuit)" rx="50" /> -->
+
+  <!-- ===============================
+       ICÔNE / SYMBOLE "A" TECH
+       =============================== -->
+  <g transform="translate(100, 80)">
+    
+    <!-- Lueur d'arrière-plan -->
+    <path d="M 150 20 L 50 250 L 110 250 L 150 150 L 190 250 L 250 250 Z" 
+          fill="none" 
+          stroke="url(#neonGrad)" 
+          stroke-width="18" 
+          stroke-linejoin="round"
+          filter="url(#neonGlow)"
+          opacity="0.6"/>
+
+    <!-- Forme Principale (A) stylisée circuit -->
+    <path d="M 150 20 L 50 250 L 110 250 L 150 150 L 190 250 L 250 250 Z" 
+          fill="none" 
+          stroke="url(#neonGrad)" 
+          stroke-width="18" 
+          stroke-linejoin="miter" 
+          stroke-miterlimit="10"/>
+
+    <!-- Barre horizontale du A (style connecteur CPU) -->
+    <path d="M 100 180 L 200 180" 
+          fill="none" 
+          stroke="url(#neonGrad)" 
+          stroke-width="18" 
+          stroke-linecap="square"/>
+
+    <!-- Petits points/nœuds technologiques -->
+    <circle cx="150" cy="20" r="14" fill="#00f3ff" filter="url(#neonGlow)"/>
+    <circle cx="50" cy="250" r="14" fill="#39ff14" filter="url(#neonGlow)"/>
+    <circle cx="250" cy="250" r="14" fill="#00f3ff" filter="url(#neonGlow)"/>
+
+    <!-- Traces de circuits (gauche et droite) -->
+    <path d="M 20 250 L -20 250 L -20 200 L 0 180" fill="none" stroke="#39ff14" stroke-width="4" filter="url(#neonGlow)"/>
+    <circle cx="0" cy="180" r="4" fill="#39ff14"/>
+
+    <path d="M 280 250 L 320 250 L 320 200 L 300 180" fill="none" stroke="#00f3ff" stroke-width="4" filter="url(#neonGlow)"/>
+    <circle cx="300" cy="180" r="4" fill="#00f3ff"/>
+  </g>
+
+  <!-- ===============================
+       TEXTE : ANTIGRAVITÉ
+       =============================== -->
+  <text x="250" y="400" 
+        font-family="'Orbitron', 'Syncopate', 'Arial Black', sans-serif" 
+        font-size="48" 
+        font-weight="900" 
+        fill="#ffffff" 
+        text-anchor="middle" 
+        letter-spacing="8">
+    LEVI STOR<tspan fill="#39ff14">E</tspan>
+  </text>
+  
+  <text x="250" y="440" 
+        font-family="'Fira Code', 'Courier New', monospace" 
+        font-size="16" 
+        font-weight="600" 
+        fill="#8a96a3" 
+        text-anchor="middle" 
+        letter-spacing="12">
+    HARDWARE SOLUTIONS
+  </text>
+</svg>

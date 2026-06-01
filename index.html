@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil - LEVI STORE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { 400: '#38d9a9', 500: '#20c997', 600: '#12b886', 700: '#0ca678' } } } } };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="assets/js/script.js" defer></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+    
+    .nav-link { position: relative }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); width: 0; height: 2px; background: #20c997; transition: width .3s; border-radius: 2px }
+    .nav-link:hover::after, .nav-link.active::after { width: 24px }
+    
+    .glitch { font-family: 'Orbitron', sans-serif; position: relative; text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.025em -0.05em 0 rgba(0,255,0,0.75), 0.025em 0.05em 0 rgba(0,0,255,0.75); animation: glitch 500ms infinite; }
+    @keyframes glitch { 0% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.025em -0.05em 0 rgba(0,255,0,0.75), 0.025em 0.05em 0 rgba(0,0,255,0.75); } 14% { text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.025em -0.05em 0 rgba(0,255,0,0.75), 0.025em 0.05em 0 rgba(0,0,255,0.75); } 15% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75), -0.05em -0.05em 0 rgba(0,0,255,0.75); } 49% { text-shadow: -0.05em -0.025em 0 rgba(255,0,0,0.75), 0.025em 0.025em 0 rgba(0,255,0,0.75), -0.05em -0.05em 0 rgba(0,0,255,0.75); } 50% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75), 0 -0.05em 0 rgba(0,0,255,0.75); } 99% { text-shadow: 0.025em 0.05em 0 rgba(255,0,0,0.75), 0.05em 0 0 rgba(0,255,0,0.75), 0 -0.05em 0 rgba(0,0,255,0.75); } 100% { text-shadow: -0.025em 0 0 rgba(255,0,0,0.75), -0.025em -0.025em 0 rgba(0,255,0,0.75), -0.025em -0.05em 0 rgba(0,0,255,0.75); } }
+
+    .hero-btn { position: relative; overflow: hidden; }
+    .hero-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+    .hero-btn:hover::before { left: 100%; }
+  </style>
+</head>
+
+<body class="bg-transparent text-gray-800 dark:bg-transparent dark:text-gray-200 font-sans transition-colors duration-300">
+  <!-- GLOBAL VIDEO BACKGROUND -->
+  <div class="fixed inset-0 w-full h-full z-[-1] pointer-events-none">
+    <video class="absolute inset-0 w-full h-full object-cover opacity-50 dark:opacity-50" autoplay muted loop playsinline>
+      <source src="https://videos.pexels.com/video-files/852395/852395-hd_1920_1080_30fps.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 bg-gray-50/80 dark:bg-[#050508]/85 backdrop-blur-[2px]"></div>
+    <div class="absolute inset-0 pointer-events-none opacity-10 dark:opacity-30" style="background: repeating-linear-gradient(transparent, transparent 2px, #000 2px, #000 4px);"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-[#0f0f13]/95 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800 transition-colors">
+    <div class="bg-gray-100 dark:bg-[#08080a] border-b border-gray-200 dark:border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex justify-between items-center text-xs text-gray-500 dark:text-gray-400">
+        <div class="flex items-center gap-6">
+          <span class="flex items-center gap-2"><i class="fas fa-phone text-brand-500 text-[10px]"></i> +212 769-617972</span>
+          <span class="hidden sm:flex items-center gap-2"><i class="fas fa-envelope text-brand-500 text-[10px]"></i> LeviStore16@gmail.com</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#" class="w-7 h-7 flex items-center justify-center rounded-md bg-gray-200 dark:bg-white/5 text-gray-500 hover:bg-brand-500 hover:text-white transition-all"><i class="fab fa-facebook-f text-[10px]"></i></a>
+          <a href="#" class="w-7 h-7 flex items-center justify-center rounded-md bg-gray-200 dark:bg-white/5 text-gray-500 hover:bg-brand-500 hover:text-white transition-all"><i class="fab fa-instagram text-[10px]"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="index.html" class="flex items-center"><img src="assets/img/logo.svg" alt="LEVI STORE" class="h-[50px] sm:h-[60px] w-auto"></a>
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="nav-link active text-brand-500 font-semibold text-[15px] py-2">Accueil</a>
+          <a href="produits.html" class="nav-link text-gray-600 dark:text-gray-400 hover:text-brand-500 font-medium text-[15px] py-2 transition-colors">Produits</a>
+          <a href="a-propos.html" class="nav-link text-gray-600 dark:text-gray-400 hover:text-brand-500 font-medium text-[15px] py-2 transition-colors">À propos</a>
+          <a href="contact.html" class="nav-link text-gray-600 dark:text-gray-400 hover:text-brand-500 font-medium text-[15px] py-2 transition-colors">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="panier.html" class="relative w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:bg-brand-500 hover:text-white transition-all">
+            <i class="fas fa-shopping-cart text-sm"></i>
+            <span class="cart-count absolute -top-1 -right-1 w-4 h-4 bg-brand-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
+    <video class="absolute inset-0 w-full h-full object-cover z-0 opacity-40 dark:opacity-60" autoplay muted loop playsinline>
+      <source src="https://videos.pexels.com/video-files/3129957/3129957-uhd_2560_1440_25fps.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050508]/50 via-transparent to-[#050508]/80 z-10"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 text-center">
+      <h1 class="glitch text-5xl sm:text-7xl lg:text-8xl font-black text-white mb-6 uppercase tracking-tighter">LEVI STORE</h1>
+      <p class="text-xl sm:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">L'avenir du <span class="text-brand-500 font-bold">Gaming</span> et du Hardware commence ici. Performance ultime, design unique.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="produits.html" class="hero-btn px-10 py-4 bg-brand-500 text-white rounded-full font-black text-lg shadow-[0_0_20px_rgba(32,201,151,0.4)] hover:shadow-[0_0_40px_rgba(32,201,151,0.6)] transition-all uppercase tracking-widest">Voir les produits</a>
+        <a href="contact.html" class="px-10 py-4 bg-white/10 backdrop-blur-md text-white border-2 border-white/20 rounded-full font-black text-lg hover:bg-white/20 transition-all uppercase tracking-widest">Nous contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="py-24 bg-[#08080a]/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-end mb-12">
+        <div>
+          <h2 class="text-3xl font-black text-white uppercase tracking-tighter">Nos <span class="text-brand-500">Incontournables</span></h2>
+          <p class="text-gray-400 mt-2">La puissance brute entre vos mains</p>
+        </div>
+        <a href="produits.html" class="text-brand-500 font-bold flex items-center gap-2 hover:gap-3 transition-all">Tout voir <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- GPU -->
+        <div class="group bg-[#111116] rounded-3xl p-6 border border-white/5 hover:border-brand-500/30 transition-all">
+          <div class="h-48 rounded-2xl bg-[#1a1a20] mb-6 overflow-hidden flex items-center justify-center">
+            <i class="fas fa-microchip text-6xl text-brand-500/20 group-hover:scale-110 transition-transform duration-500"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Cartes Graphiques</h3>
+          <p class="text-gray-500 text-sm mb-4">RTX 4090, 4080 Super et plus encore pour des graphismes époustouflants.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-brand-500 font-black">À partir de 3500 DH</span>
+            <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-plus"></i></a>
+          </div>
+        </div>
+        <!-- CPU -->
+        <div class="group bg-[#111116] rounded-3xl p-6 border border-white/5 hover:border-brand-500/30 transition-all">
+          <div class="h-48 rounded-2xl bg-[#1a1a20] mb-6 overflow-hidden flex items-center justify-center">
+            <i class="fas fa-processor text-6xl text-brand-500/20 group-hover:scale-110 transition-transform duration-500"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Processeurs</h3>
+          <p class="text-gray-500 text-sm mb-4">Dominez le multitâche avec les derniers Intel i9 et Ryzen 9.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-brand-500 font-black">À partir de 1800 DH</span>
+            <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-plus"></i></a>
+          </div>
+        </div>
+        <!-- RAM -->
+        <div class="group bg-[#111116] rounded-3xl p-6 border border-white/5 hover:border-brand-500/30 transition-all">
+          <div class="h-48 rounded-2xl bg-[#1a1a20] mb-6 overflow-hidden flex items-center justify-center">
+            <i class="fas fa-memory text-6xl text-brand-500/20 group-hover:scale-110 transition-transform duration-500"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Mémoire vive</h3>
+          <p class="text-gray-500 text-sm mb-4">Vitesse DDR5 ultra-rapide pour une réactivité sans précédent.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-brand-500 font-black">À partir de 450 DH</span>
+            <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-plus"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#050508] text-gray-500 py-16 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <img src="assets/img/logo.svg" alt="LEVI STORE" class="h-12 mx-auto mb-6 opacity-80">
+      <p class="mb-6">&copy; 2024 LEVI STORE. Tous droits réservés.</p>
+      <div class="flex justify-center gap-6">
+        <a href="#" class="hover:text-brand-500 transition-colors">Politique de confidentialité</a>
+        <a href="#" class="hover:text-brand-500 transition-colors">CGV</a>
+        <a href="contact.html" class="hover:text-brand-500 transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <style>
+    .whatsapp-float { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background-color: #25d366; color: #fff; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 0 0 15px rgba(37, 211, 102, 0.5); z-index: 9999; display: flex; align-items: center; justify-content: center; text-decoration: none; animation: pulse-wa 2s infinite; transition: all 0.3s ease; }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 0 25px rgba(37, 211, 102, 0.8); }
+    .whatsapp-badge { position: absolute; top: -2px; right: -2px; background-color: #ff0000; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+    @keyframes pulse-wa { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 50% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+  </style>
+  <a href="https://wa.me/212769617972?text=Bonjour%20Antigravit%C3%A9%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20produits" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <span class="whatsapp-badge">1</span>
+  </a>
+
+</body>
+</html>

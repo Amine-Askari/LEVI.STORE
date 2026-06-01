@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commander - LEVI Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --border:#e2e8f0;
+      --accent:#20c997;
+      --accent2:#38d9a9;
+      --error:#ff3b5c;
+      --success:#00a676;
+      --shadow:0 10px 30px rgba(2, 6, 23, .08);
+      --focus:0 0 0 4px rgba(32, 201, 151, .18);
+      --radius:16px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:24px 14px 40px;
+    }
+
+    .page{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+    }
+
+    .header{
+      background: linear-gradient(135deg, rgba(32,201,151,.16), rgba(56,217,169,.08));
+      border:1px solid rgba(32,201,151,.22);
+      border-radius: var(--radius);
+      padding:16px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:42px; height:42px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 10px 20px rgba(32, 201, 151, .25);
+      flex:0 0 auto;
+    }
+    .brand h1{font-size:18px; margin:0; line-height:1.2;}
+    .brand p{ margin:0; color:var(--muted); font-size:13px; }
+
+    .badge{
+      display:flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.65);
+      color:var(--muted);
+      font-weight:600;
+      font-size:13px;
+      white-space:nowrap;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+
+    .card h2{margin:0 0 4px; font-size:18px;}
+    .card .subtitle{margin:0 0 16px; color:var(--muted); font-size:13px;}
+
+    form{display:grid; gap:14px;}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+    }
+
+    @media (min-width: 720px){
+      .grid{ grid-template-columns: 1fr 1fr; }
+      .span2{ grid-column: 1 / -1; }
+    }
+
+    .field{display:flex; flex-direction:column; gap:7px;}
+
+    label{
+      font-size:13px;
+      font-weight:800;
+      color: var(--muted);
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .req{font-size:12px; color:var(--error); font-weight:900;}
+
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      outline:none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+      font-size:14.5px;
+    }
+
+    textarea{min-height:96px; resize:vertical;}
+
+    input:focus, select:focus, textarea:focus{ box-shadow: var(--focus); border-color: rgba(32,201,151,.7); }
+
+    .hint{margin-top:-2px; color:var(--muted); font-size:12px;}
+
+    .error{
+      color:var(--error);
+      font-size:12px;
+      font-weight:800;
+      display:none;
+      margin-top:2px;
+    }
+
+    .field.invalid input,
+    .field.invalid select,
+    .field.invalid textarea{
+      border-color: rgba(255, 59, 92, .85);
+      box-shadow: 0 0 0 4px rgba(255, 59, 92, .12);
+    }
+
+    .field.invalid .error{ display:block; }
+
+    .payment-options{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .radio{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+      cursor:pointer;
+      transition: border-color .15s ease, box-shadow .15s ease;
+      user-select:none;
+    }
+
+    .radio input{margin-top:3px; accent-color: var(--accent);}
+    .radio .t{font-weight:900; font-size:14px;}
+    .radio .d{color:var(--muted); font-size:12.5px; margin-top:2px; line-height:1.25;}
+
+    .payment-field.invalid .radio{
+      border-color: rgba(255, 59, 92, .85);
+    }
+
+    .payment-field.invalid .error{display:block;}
+
+    .actions{display:flex; flex-direction:column; gap:10px; padding-top:6px;}
+
+    .btn-submit{
+      width:100%;
+      padding:13px 14px;
+      border-radius:12px;
+      border:0;
+      font-weight:1000;
+      letter-spacing:.2px;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+      box-shadow: 0 14px 25px rgba(32, 201, 151, .25);
+      transition: transform .08s ease, filter .15s ease, box-shadow .15s ease, opacity .15s ease;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      opacity:.55;
+      cursor:not-allowed;
+    }
+
+    .btn-submit:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      box-shadow:none;
+      transform:none;
+      filter:grayscale(.1);
+    }
+
+    .btn-submit:not(:disabled){
+      opacity:1;
+      cursor:pointer;
+      filter:none;
+    }
+
+    .btn-submit:not(:disabled):hover{ box-shadow: 0 18px 32px rgba(32, 201, 151, .35); transform: translateY(-1px); }
+    .btn-submit:active:not(:disabled){ transform: translateY(1px); }
+
+    .status{
+      display:none;
+      margin-top:14px;
+      border-radius:12px;
+      padding:12px 12px;
+      font-weight:900;
+      font-size:13.5px;
+      border:1px solid rgba(0,0,0,.06);
+    }
+
+    .status.success{display:block; background: rgba(0,166,118,.08); color: var(--success); border-color: rgba(0,166,118,.22)}
+    .status.error{display:block; background: rgba(255,59,92,.08); color: var(--error); border-color: rgba(255,59,92,.22)}
+
+    .spinner{
+      width:18px; height:18px;
+      border:3px solid rgba(255,255,255,.35);
+      border-top-color: #fff;
+      border-radius:50%;
+      animation: spin 1s linear infinite;
+      display:none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .fineprint{font-size:12px; color:var(--muted); text-align:center; margin:0;}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <h1>Passer commande</h1>
+          <p>Remplissez le formulaire pour confirmer votre commande.</p>
+        </div>
+      </div>
+      <div class="badge"><i class="fa-solid fa-lock"></i> Paiement sécurisé (simulation)</div>
+    </div>
+
+    <div class="card">
+      <h2>Formulaire de commande</h2>
+      <p class="subtitle">Le bouton “Confirmer la commande” reste désactivé jusqu’à ce que tout soit valide.</p>
+
+      <form id="orderForm" novalidate>
+        <div class="grid">
+          <div class="field" data-field="fullName">
+            <label for="fullName">Nom complet <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Ex: Amine Askari" required />
+            <div class="error" role="alert">Veuillez saisir votre nom complet.</div>
+          </div>
+
+          <div class="field" data-field="email">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="ex: email@example.com" required />
+            <div class="error" role="alert">Veuillez saisir une adresse email valide.</div>
+          </div>
+
+          <div class="field" data-field="phone">
+            <label for="phone">Téléphone <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ex: 0612345678" required />
+            <div class="error" role="alert">Le numéro doit contenir uniquement des chiffres (min. 10).</div>
+          </div>
+
+          <div class="field span2" data-field="deliveryAddress">
+            <label for="deliveryAddress">Adresse de livraison <span class="req">*</span></label>
+            <textarea id="deliveryAddress" name="deliveryAddress" placeholder="Rue, quartier, étage, etc." required></textarea>
+            <div class="error" role="alert">Veuillez saisir l’adresse de livraison.</div>
+          </div>
+
+          <div class="field" data-field="city">
+            <label for="city">Ville <span class="req">*</span></label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="Ex: Casablanca" required />
+            <div class="error" role="alert">Veuillez saisir votre ville.</div>
+          </div>
+
+          <div class="field" data-field="zip">
+            <label for="zip">ZIP / Code postal <span class="req">*</span></label>
+            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Ex: 20000" required />
+            <div class="error" role="alert">Veuillez saisir un code postal valide.</div>
+          </div>
+
+          <div class="field payment-field span2" data-field="paymentMethod">
+            <label>Mode de paiement <span class="req">*</span></label>
+            <div class="payment-options" role="radiogroup" aria-labelledby="payment-label">
+              <label class="radio">
+                <input type="radio" name="paymentMethod" value="cod" required />
+                <div>
+                  <div class="t">Cash on delivery</div>
+                  <div class="d">Paiement à la livraison.</div>
+                </div>
+              </label>
+              <label class="radio">
+                <input type="radio" name="paymentMethod" value="credit" required />
+                <div>
+                  <div class="t">Credit card</div>
+                  <div class="d">Paiement par carte bancaire.</div>
+                </div>
+              </label>
+              <label class="radio">
+                <input type="radio" name="paymentMethod" value="bank" required />
+                <div>
+                  <div class="t">Bank transfer</div>
+                  <div class="d">Virement bancaire.</div>
+                </div>
+              </label>
+            </div>
+            <div class="error" role="alert">Veuillez choisir un mode de paiement.</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-submit" id="submitBtn" disabled>
+            <span class="spinner" id="spinner"></span>
+            <span id="btnText"><i class="fa-solid fa-check-circle"></i> Confirmer la commande</span>
+          </button>
+          <p class="fineprint">En confirmant, vous acceptez de soumettre vos informations pour traiter la commande.</p>
+          <div class="status" id="statusMsg" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('orderForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const spinner = document.getElementById('spinner');
+      const statusMsg = document.getElementById('statusMsg');
+
+      const fields = {
+        fullName: {
+          el: document.getElementById('fullName'),
+          container: null,
+          validate: (v) => v.trim().length >= 2,
+          message: 'Veuillez saisir votre nom complet.'
+        },
+        email: {
+          el: document.getElementById('email'),
+          container: null,
+          validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim()),
+          message: 'Veuillez saisir une adresse email valide.'
+        },
+        phone: {
+          el: document.getElementById('phone'),
+          container: null,
+          validate: (v) => {
+            const digits = String(v).trim();
+            return /^\d{10,}$/.test(digits);
+          },
+          message: 'Le numéro doit contenir uniquement des chiffres (min. 10).'
+        },
+        deliveryAddress: {
+          el: document.getElementById('deliveryAddress'),
+          container: null,
+          validate: (v) => v.trim().length >= 5,
+          message: 'Veuillez saisir l’adresse de livraison.'
+        },
+        city: {
+          el: document.getElementById('city'),
+          container: null,
+          validate: (v) => v.trim().length >= 2,
+          message: 'Veuillez saisir votre ville.'
+        },
+        zip: {
+          el: document.getElementById('zip'),
+          container: null,
+          validate: (v) => /^\d{3,10}$/.test(String(v).trim()),
+          message: 'Veuillez saisir un code postal valide.'
+        },
+        paymentMethod: {
+          el: null,
+          container: null,
+          validate: () => {
+            const checked = form.querySelector('input[name="paymentMethod"]:checked');
+            return !!checked;
+          },
+          message: 'Veuillez choisir un mode de paiement.'
+        }
+      };
+
+      // Map containers
+      Object.keys(fields).forEach((key) => {
+        if (key === 'paymentMethod') {
+          fields[key].container = document.querySelector('[data-field="paymentMethod"]');
+        } else {
+          fields[key].container = document.querySelector('[data-field="' + key + '"]');
+        }
+      });
+
+      function setInvalid(key, isInvalid, messageOverride) {
+        const field = fields[key];
+        const container = field.container;
+        if (!container) return;
+
+        const errEl = container.querySelector('.error');
+        if (messageOverride) errEl.textContent = messageOverride;
+
+        if (isInvalid) container.classList.add('invalid');
+        else container.classList.remove('invalid');
+
+        return !isInvalid;
+      }
+
+      function validateField(key) {
+        const field = fields[key];
+
+        let valid = true;
+        let value = '';
+
+        if (key === 'paymentMethod') {
+          valid = field.validate();
+          value = field.container ? '' : '';
+        } else {
+          value = field.el.value;
+          valid = field.validate(value);
+        }
+
+        setInvalid(key, !valid, field.message);
+        return valid;
+      }
+
+      function isFormValid() {
+        const keys = Object.keys(fields);
+        return keys.every((k) => {
+          if (k === 'paymentMethod') return fields[k].validate();
+          return fields[k].validate(fields[k].el.value);
+        });
+      }
+
+      function updateSubmitState() {
+        submitBtn.disabled = !isFormValid();
+      }
+
+      // Blur real-time validation
+      ['fullName','email','phone','deliveryAddress','city','zip'].forEach((k) => {
+        fields[k].el.addEventListener('blur', () => {
+          validateField(k);
+          updateSubmitState();
+        });
+      });
+
+      // Payment validation on blur-ish (change is best UX)
+      form.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          validateField('paymentMethod');
+          updateSubmitState();
+        });
+        // also support focusout to satisfy "blur" requirement conceptually
+        radio.addEventListener('blur', () => {
+          validateField('paymentMethod');
+          updateSubmitState();
+        });
+      });
+
+      // Submit attempt: highlight ALL empty/invalid fields at once
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Highlight all invalid
+        const keys = Object.keys(fields);
+        let allValid = true;
+        keys.forEach((k) => {
+          const ok = validateField(k);
+          if (!ok) allValid = false;
+        });
+
+        updateSubmitState();
+
+        if (!allValid) {
+          // Keep button disabled (as required)
+          submitBtn.disabled = true;
+          statusMsg.className = 'status error';
+          statusMsg.textContent = 'Veuillez corriger les champs en rouge avant de confirmer.';
+          statusMsg.style.display = 'block';
+          return;
+        }
+
+        // Valid submission (simulation)
+        submitBtn.disabled = true;
+        spinner.style.display = 'inline-block';
+        statusMsg.className = 'status';
+        statusMsg.style.display = 'none';
+
+        setTimeout(() => {
+          const payment = form.querySelector('input[name="paymentMethod"]:checked')?.value;
+          const paymentLabel = payment === 'cod' ? 'Cash on delivery' : payment === 'credit' ? 'Credit card' : 'Bank transfer';
+
+          statusMsg.className = 'status success';
+          statusMsg.textContent = '✅ Commande confirmée !\nMode de paiement: ' + paymentLabel + '.';
+          statusMsg.style.display = 'block';
+
+          form.reset();
+          // Clear visual errors and keep disabled until user revalidates
+          Object.keys(fields).forEach((k) => {
+            setInvalid(k, false);
+          });
+          updateSubmitState();
+          spinner.style.display = 'none';
+        }, 700);
+      });
+
+      // Disabled by default until fully valid
+      updateSubmitState();
+    })();
+  </script>
+</body>
+</html>
+
