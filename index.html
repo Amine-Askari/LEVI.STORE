@@ -61,6 +61,7 @@
           <a href="contact.html" class="nav-link text-gray-600 dark:text-gray-400 hover:text-brand-500 font-medium text-[15px] py-2 transition-colors">Contact</a>
         </nav>
         <div class="flex items-center gap-3">
+          <button class="dark-mode-toggle w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:bg-brand-500 hover:text-white transition-all" aria-label="Dark Mode"><i class="fas fa-moon text-sm"></i></button>
           <a href="panier.html" class="relative w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:bg-brand-500 hover:text-white transition-all">
             <i class="fas fa-shopping-cart text-sm"></i>
             <span class="cart-count absolute -top-1 -right-1 w-4 h-4 bg-brand-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
@@ -86,6 +87,30 @@
     </div>
   </section>
 
+  <!-- STATS BAR -->
+  <section class="bg-[#08080a]/90 backdrop-blur-md border-y border-white/5 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div class="group">
+          <div class="text-3xl font-black text-brand-500 mb-1 group-hover:scale-110 transition-transform">500+</div>
+          <div class="text-xs text-gray-400 uppercase tracking-widest font-semibold">Clients satisfaits</div>
+        </div>
+        <div class="group">
+          <div class="text-3xl font-black text-brand-500 mb-1 group-hover:scale-110 transition-transform">30+</div>
+          <div class="text-xs text-gray-400 uppercase tracking-widest font-semibold">Références produits</div>
+        </div>
+        <div class="group">
+          <div class="text-3xl font-black text-brand-500 mb-1 group-hover:scale-110 transition-transform">48h</div>
+          <div class="text-xs text-gray-400 uppercase tracking-widest font-semibold">Livraison rapide</div>
+        </div>
+        <div class="group">
+          <div class="text-3xl font-black text-brand-500 mb-1 group-hover:scale-110 transition-transform">24/7</div>
+          <div class="text-xs text-gray-400 uppercase tracking-widest font-semibold">Support WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURED PRODUCTS -->
   <section class="py-24 bg-[#08080a]/80 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -98,40 +123,170 @@
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         <!-- GPU -->
-        <div class="group bg-[#111116] rounded-3xl p-6 border border-white/5 hover:border-brand-500/30 transition-all">
-          <div class="h-48 rounded-2xl bg-[#1a1a20] mb-6 overflow-hidden flex items-center justify-center">
-            <i class="fas fa-microchip text-6xl text-brand-500/20 group-hover:scale-110 transition-transform duration-500"></i>
+        <div class="group bg-[#111116] rounded-3xl overflow-hidden border border-white/5 hover:border-brand-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(32,201,151,0.12)]">
+          <div class="h-52 overflow-hidden relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111116] via-transparent to-transparent z-10"></div>
+            <img src="assets/img/products/gpu.png" alt="Cartes Graphiques" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 right-3 z-20 bg-brand-500/90 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full">RTX 4090</span>
           </div>
-          <h3 class="text-xl font-bold text-white mb-2">Cartes Graphiques</h3>
-          <p class="text-gray-500 text-sm mb-4">RTX 4090, 4080 Super et plus encore pour des graphismes époustouflants.</p>
-          <div class="flex justify-between items-center">
-            <span class="text-brand-500 font-black">À partir de 3500 DH</span>
-            <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-plus"></i></a>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2">Cartes Graphiques</h3>
+            <p class="text-gray-500 text-sm mb-4">RTX 4090, 4080 Super et plus encore pour des graphismes époustouflants.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-brand-500 font-black">À partir de 3 500 MAD</span>
+              <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-arrow-right text-sm"></i></a>
+            </div>
           </div>
         </div>
         <!-- CPU -->
-        <div class="group bg-[#111116] rounded-3xl p-6 border border-white/5 hover:border-brand-500/30 transition-all">
-          <div class="h-48 rounded-2xl bg-[#1a1a20] mb-6 overflow-hidden flex items-center justify-center">
-            <i class="fas fa-processor text-6xl text-brand-500/20 group-hover:scale-110 transition-transform duration-500"></i>
+        <div class="group bg-[#111116] rounded-3xl overflow-hidden border border-white/5 hover:border-brand-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(32,201,151,0.12)]">
+          <div class="h-52 overflow-hidden relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111116] via-transparent to-transparent z-10"></div>
+            <img src="assets/img/products/cpu.png" alt="Processeurs" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 right-3 z-20 bg-brand-500/90 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full">Intel i9</span>
           </div>
-          <h3 class="text-xl font-bold text-white mb-2">Processeurs</h3>
-          <p class="text-gray-500 text-sm mb-4">Dominez le multitâche avec les derniers Intel i9 et Ryzen 9.</p>
-          <div class="flex justify-between items-center">
-            <span class="text-brand-500 font-black">À partir de 1800 DH</span>
-            <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-plus"></i></a>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2">Processeurs</h3>
+            <p class="text-gray-500 text-sm mb-4">Dominez le multitâche avec les derniers Intel i9 et Ryzen 9.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-brand-500 font-black">À partir de 1 800 MAD</span>
+              <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-arrow-right text-sm"></i></a>
+            </div>
           </div>
         </div>
         <!-- RAM -->
-        <div class="group bg-[#111116] rounded-3xl p-6 border border-white/5 hover:border-brand-500/30 transition-all">
-          <div class="h-48 rounded-2xl bg-[#1a1a20] mb-6 overflow-hidden flex items-center justify-center">
-            <i class="fas fa-memory text-6xl text-brand-500/20 group-hover:scale-110 transition-transform duration-500"></i>
+        <div class="group bg-[#111116] rounded-3xl overflow-hidden border border-white/5 hover:border-brand-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(32,201,151,0.12)]">
+          <div class="h-52 overflow-hidden relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111116] via-transparent to-transparent z-10"></div>
+            <img src="assets/img/products/ram.png" alt="Mémoire RAM" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 right-3 z-20 bg-brand-500/90 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full">DDR5</span>
           </div>
-          <h3 class="text-xl font-bold text-white mb-2">Mémoire vive</h3>
-          <p class="text-gray-500 text-sm mb-4">Vitesse DDR5 ultra-rapide pour une réactivité sans précédent.</p>
-          <div class="flex justify-between items-center">
-            <span class="text-brand-500 font-black">À partir de 450 DH</span>
-            <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-plus"></i></a>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2">Mémoire vive</h3>
+            <p class="text-gray-500 text-sm mb-4">Vitesse DDR5 ultra-rapide pour une réactivité sans précédent.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-brand-500 font-black">À partir de 899 MAD</span>
+              <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-arrow-right text-sm"></i></a>
+            </div>
           </div>
+        </div>
+        <!-- SSD -->
+        <div class="group bg-[#111116] rounded-3xl overflow-hidden border border-white/5 hover:border-brand-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(32,201,151,0.12)]">
+          <div class="h-52 overflow-hidden relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111116] via-transparent to-transparent z-10"></div>
+            <img src="assets/img/products/ssd.png" alt="Stockage SSD" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 right-3 z-20 bg-brand-500/90 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full">NVMe</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2">Stockage SSD</h3>
+            <p class="text-gray-500 text-sm mb-4">Samsung 990 PRO, Crucial T700 — vitesses NVMe M.2 de pointe.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-brand-500 font-black">À partir de 899 MAD</span>
+              <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-arrow-right text-sm"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- MOTHERBOARD -->
+        <div class="group bg-[#111116] rounded-3xl overflow-hidden border border-white/5 hover:border-brand-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(32,201,151,0.12)]">
+          <div class="h-52 overflow-hidden relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111116] via-transparent to-transparent z-10"></div>
+            <img src="assets/img/products/motherboard.png" alt="Cartes Mères" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 right-3 z-20 bg-brand-500/90 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full">ROG Z790</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2">Cartes Mères</h3>
+            <p class="text-gray-500 text-sm mb-4">ASUS ROG, MSI MEG — la base solide de votre build ultime.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-brand-500 font-black">À partir de 1 999 MAD</span>
+              <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-arrow-right text-sm"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- PSU -->
+        <div class="group bg-[#111116] rounded-3xl overflow-hidden border border-white/5 hover:border-brand-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(32,201,151,0.12)]">
+          <div class="h-52 overflow-hidden relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111116] via-transparent to-transparent z-10"></div>
+            <img src="assets/img/products/psu.png" alt="Alimentation PSU" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 right-3 z-20 bg-brand-500/90 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full">1000W</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2">Alimentation</h3>
+            <p class="text-gray-500 text-sm mb-4">Corsair RM1000x, Be Quiet! — certifiés 80+ Gold & Platinum.</p>
+            <div class="flex justify-between items-center">
+              <span class="text-brand-500 font-black">À partir de 799 MAD</span>
+              <a href="produits.html" class="w-10 h-10 rounded-full bg-brand-500/10 text-brand-500 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all"><i class="fas fa-arrow-right text-sm"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PC SHOWCASE -->
+  <section class="relative overflow-hidden py-0">
+    <div class="relative h-[520px] sm:h-[600px]">
+      <img src="assets/img/hero-pc.png" alt="Gaming PC RGB Build" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#050508]/95 via-[#050508]/60 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#050508]/80 via-transparent to-transparent"></div>
+      <div class="relative h-full flex items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+        <div class="max-w-lg">
+          <span class="inline-flex items-center gap-2 text-brand-500 font-black text-xs uppercase tracking-[0.2em] mb-4">
+            <span class="w-8 h-px bg-brand-500"></span>Build Premium
+          </span>
+          <h2 class="text-4xl sm:text-5xl font-black text-white leading-tight mb-4">
+            Construisez votre<br><span class="text-brand-500">PC de rêve</span>
+          </h2>
+          <p class="text-gray-300 text-base mb-8 leading-relaxed">
+            Composants haut de gamme, RGB, liquid cooling, câblage impeccable. Chaque pièce sélectionnée pour des performances extrêmes.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="produits.html" class="hero-btn px-8 py-3.5 bg-brand-500 text-white rounded-full font-black text-sm shadow-[0_0_20px_rgba(32,201,151,0.4)] hover:shadow-[0_0_40px_rgba(32,201,151,0.6)] transition-all uppercase tracking-widest">
+              Voir tous les produits
+            </a>
+            <a href="contact.html" class="px-8 py-3.5 bg-white/10 backdrop-blur-md text-white border-2 border-white/20 rounded-full font-black text-sm hover:bg-white/20 transition-all uppercase tracking-widest">
+              Nous contacter
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="py-20 bg-[#08080a]/90 backdrop-blur-md border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-black text-white uppercase tracking-tighter mb-3">Pourquoi <span class="text-brand-500">LEVI STORE</span> ?</h2>
+        <p class="text-gray-400">La référence hardware au Maroc</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-[#111116] rounded-2xl p-6 border border-white/5 hover:border-brand-500/30 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4 group-hover:bg-brand-500 transition-colors">
+            <i class="fas fa-shield-alt text-brand-500 group-hover:text-white transition-colors"></i>
+          </div>
+          <h3 class="text-white font-bold mb-2">Produits authentiques</h3>
+          <p class="text-gray-500 text-sm">100% originaux avec factures et garantie constructeur.</p>
+        </div>
+        <div class="bg-[#111116] rounded-2xl p-6 border border-white/5 hover:border-brand-500/30 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4 group-hover:bg-brand-500 transition-colors">
+            <i class="fas fa-truck text-brand-500 group-hover:text-white transition-colors"></i>
+          </div>
+          <h3 class="text-white font-bold mb-2">Livraison rapide</h3>
+          <p class="text-gray-500 text-sm">Expédition en 48h partout au Maroc, emballage sécurisé.</p>
+        </div>
+        <div class="bg-[#111116] rounded-2xl p-6 border border-white/5 hover:border-brand-500/30 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4 group-hover:bg-brand-500 transition-colors">
+            <i class="fab fa-whatsapp text-brand-500 group-hover:text-white transition-colors"></i>
+          </div>
+          <h3 class="text-white font-bold mb-2">Support WhatsApp</h3>
+          <p class="text-gray-500 text-sm">Un conseiller disponible pour vous guider dans vos achats.</p>
+        </div>
+        <div class="bg-[#111116] rounded-2xl p-6 border border-white/5 hover:border-brand-500/30 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-4 group-hover:bg-brand-500 transition-colors">
+            <i class="fas fa-tags text-brand-500 group-hover:text-white transition-colors"></i>
+          </div>
+          <h3 class="text-white font-bold mb-2">Meilleurs prix</h3>
+          <p class="text-gray-500 text-sm">Prix compétitifs, promotions régulières, pas de frais cachés.</p>
         </div>
       </div>
     </div>
@@ -139,13 +294,40 @@
 
   <!-- FOOTER -->
   <footer class="bg-[#050508] text-gray-500 py-16 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <img src="assets/img/logo.svg" alt="LEVI STORE" class="h-12 mx-auto mb-6 opacity-80">
-      <p class="mb-6">&copy; 2024 LEVI STORE. Tous droits réservés.</p>
-      <div class="flex justify-center gap-6">
-        <a href="#" class="hover:text-brand-500 transition-colors">Politique de confidentialité</a>
-        <a href="#" class="hover:text-brand-500 transition-colors">CGV</a>
-        <a href="contact.html" class="hover:text-brand-500 transition-colors">Contact</a>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 mb-12">
+        <div>
+          <img src="assets/img/logo.svg" alt="LEVI STORE" class="h-10 mb-4 opacity-80">
+          <p class="text-sm leading-relaxed">Le spécialiste du hardware gaming au Maroc. Composants premium, livraison rapide, prix imbattables.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-xs">Navigation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-brand-500 transition-colors">Accueil</a></li>
+            <li><a href="produits.html" class="hover:text-brand-500 transition-colors">Produits</a></li>
+            <li><a href="a-propos.html" class="hover:text-brand-500 transition-colors">À propos</a></li>
+            <li><a href="contact.html" class="hover:text-brand-500 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-xs">Contact</h4>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-center gap-2"><i class="fas fa-phone text-brand-500 text-xs"></i> +212 769-617972</li>
+            <li class="flex items-center gap-2"><i class="fas fa-envelope text-brand-500 text-xs"></i> LeviStore16@gmail.com</li>
+            <li class="flex items-center gap-2 mt-4">
+              <a href="#" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 hover:bg-brand-500 hover:text-white transition-all"><i class="fab fa-facebook-f text-xs"></i></a>
+              <a href="#" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 hover:bg-brand-500 hover:text-white transition-all"><i class="fab fa-instagram text-xs"></i></a>
+              <a href="https://wa.me/212769617972" target="_blank" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 hover:bg-brand-500 hover:text-white transition-all"><i class="fab fa-whatsapp text-xs"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+        <p>&copy; 2024 LEVI STORE. Tous droits réservés.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-brand-500 transition-colors">Politique de confidentialité</a>
+          <a href="#" class="hover:text-brand-500 transition-colors">CGV</a>
+        </div>
       </div>
     </div>
   </footer>
